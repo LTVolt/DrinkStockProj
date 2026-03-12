@@ -20,9 +20,7 @@
       --radius: 20px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -36,10 +34,7 @@
       padding: 24px;
     }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1200px; margin: 0 auto; }
 
     .hero {
       display: grid;
@@ -56,16 +51,12 @@
       backdrop-filter: blur(10px);
     }
 
-    .hero-main {
-      padding: 28px;
-    }
-
+    .hero-main { padding: 28px; }
     .hero-main h1 {
       margin: 0 0 10px;
       font-size: clamp(1.8rem, 3vw, 2.8rem);
       line-height: 1.05;
     }
-
     .hero-main p {
       margin: 0;
       color: var(--muted);
@@ -88,16 +79,8 @@
       padding: 16px;
     }
 
-    .metric-label {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 8px;
-    }
-
-    .metric-value {
-      font-size: 1.6rem;
-      font-weight: 700;
-    }
+    .metric-label { color: var(--muted); font-size: 0.88rem; margin-bottom: 8px; }
+    .metric-value { font-size: 1.6rem; font-weight: 700; }
 
     .timer-bar-wrap {
       width: 100%;
@@ -131,39 +114,19 @@
       transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
     }
 
-    button:hover {
-      transform: translateY(-1px);
-    }
+    button:hover { transform: translateY(-1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-reset {
-      background: #334155;
-      color: white;
-    }
-
+    .btn-reset { background: #334155; color: white; }
     .btn-next {
       background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: white;
       box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
     }
 
-    .table-card {
-      overflow: hidden;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    thead {
-      background: rgba(15, 23, 42, 0.95);
-    }
+    .table-card { overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: rgba(15, 23, 42, 0.95); }
 
     th, td {
       padding: 16px 14px;
@@ -179,13 +142,9 @@
       letter-spacing: 0.05em;
     }
 
-    tbody tr:hover {
-      background: rgba(255,255,255,0.03);
-    }
-
-    .product-name {
-      font-weight: 700;
-    }
+    tbody tr:hover { background: rgba(255,255,255,0.04); }
+    .product-row { cursor: pointer; }
+    .product-name { font-weight: 700; }
 
     .product-type {
       display: inline-block;
@@ -197,33 +156,16 @@
       background: rgba(148, 163, 184, 0.09);
     }
 
-    .price-up {
-      color: var(--green);
-      font-weight: 700;
-    }
+    .price-up { color: var(--green); font-weight: 700; }
+    .price-down { color: #f87171; font-weight: 700; }
+    .price-neutral { color: #e2e8f0; font-weight: 700; }
 
-    .price-down {
-      color: #f87171;
-      font-weight: 700;
-    }
-
-    .price-neutral {
-      color: #e2e8f0;
-      font-weight: 700;
-    }
-
-    .action-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-buy {
       background: rgba(34, 197, 94, 0.16);
       color: #86efac;
       border: 1px solid rgba(34, 197, 94, 0.3);
     }
-
     .btn-sell {
       background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
@@ -237,20 +179,9 @@
       margin-top: 18px;
     }
 
-    .info-card {
-      padding: 20px;
-    }
-
-    .info-card h2 {
-      margin-top: 0;
-      font-size: 1.05rem;
-    }
-
-    .info-card p,
-    .info-card li {
-      color: var(--muted);
-      line-height: 1.55;
-    }
+    .info-card { padding: 20px; }
+    .info-card h2 { margin-top: 0; font-size: 1.05rem; }
+    .info-card p, .info-card li { color: var(--muted); line-height: 1.55; }
 
     .activity-list {
       max-height: 240px;
@@ -259,10 +190,7 @@
       margin-bottom: 0;
     }
 
-    .empty-note {
-      color: var(--muted);
-      font-style: italic;
-    }
+    .empty-note { color: var(--muted); font-style: italic; }
 
     .stock-badge {
       display: inline-flex;
@@ -275,40 +203,74 @@
       font-weight: 700;
     }
 
+    .price-range { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(920px, 100%);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-title h3 { margin: 0 0 6px; font-size: 1.3rem; }
+    .modal-title p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .close-btn { background: #334155; color: white; padding: 10px 12px; }
+    .chart-wrap { padding: 20px 22px 24px; }
+
+    .chart-panel {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    .legend-strong { color: var(--text); font-weight: 700; }
+    canvas { width: 100%; height: 340px; display: block; }
+
     @media (max-width: 960px) {
-      .hero,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      body {
-        padding: 14px;
-      }
-
-      th:nth-child(2), td:nth-child(2) {
-        display: none;
-      }
+      .hero, .footer-grid { grid-template-columns: 1fr; }
+      body { padding: 14px; }
+      th:nth-child(2), td:nth-child(2) { display: none; }
     }
 
     @media (max-width: 640px) {
-      table, thead, tbody, th, td, tr {
-        display: block;
-      }
-
-      thead {
-        display: none;
-      }
-
-      tbody tr {
-        padding: 12px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      td {
-        border-bottom: none;
-        padding: 8px 0;
-      }
-
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tbody tr { padding: 12px; border-bottom: 1px solid var(--line); }
+      td { border-bottom: none; padding: 8px 0; }
       td::before {
         content: attr(data-label);
         display: block;
@@ -318,6 +280,7 @@
         color: var(--muted);
         margin-bottom: 5px;
       }
+      canvas { height: 260px; }
     }
   </style>
 </head>
@@ -329,6 +292,7 @@
         <p>
           Protótipo de um sistema para um bar ou café, onde os produtos funcionam quase como ações de mercado:
           compras e vendas afetam a procura, e a procura afeta o preço no fim de cada ciclo.
+          Clica num produto para ver o gráfico de evolução do preço na última hora.
         </p>
       </div>
 
@@ -341,9 +305,7 @@
         <div class="metric">
           <div class="metric-label">Tempo até atualização de preços</div>
           <div class="metric-value" id="timerValue">30s</div>
-          <div class="timer-bar-wrap">
-            <div class="timer-bar" id="timerBar"></div>
-          </div>
+          <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar"></div></div>
         </div>
       </div>
     </section>
@@ -377,7 +339,8 @@
           <li>O botão <strong>Comprar</strong> faz o utilizador adquirir 1 unidade ao bar, reduzindo o stock disponível.</li>
           <li>O botão <strong>Vender</strong> devolve 1 unidade ao bar, aumentando o stock disponível.</li>
           <li>No fim de cada ciclo, o preço sobe se houve muita procura líquida e desce se houve pouca ou nenhuma.</li>
-          <li>Existe um limite mínimo de preço para evitar valores negativos ou irrealistas.</li>
+          <li>Cada produto possui um <strong>preço mínimo</strong> e um <strong>preço máximo</strong> para evitar valores irrealistas.</li>
+          <li>O gráfico guarda o histórico da <strong>última hora</strong> de cada produto.</li>
         </ul>
       </div>
 
@@ -389,23 +352,42 @@
     </section>
   </div>
 
+  <div class="modal" id="chartModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <h3 id="modalProductName">Produto</h3>
+          <p id="modalProductInfo">Histórico de preço na última hora</p>
+        </div>
+        <button class="close-btn" id="closeModalBtn">Fechar</button>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-panel">
+          <canvas id="priceChart" width="860" height="340"></canvas>
+        </div>
+        <div class="chart-legend" id="chartLegend"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const INITIAL_BALANCE = 250;
     const CYCLE_SECONDS = 30;
-    const MIN_PRICE = 0.5;
-    const MAX_PRICE_CHANGE = 0.35; // 35% por ciclo
+    const MAX_PRICE_CHANGE = 0.35;
+    const HISTORY_WINDOW_MS = 60 * 60 * 1000;
 
     const initialProducts = [
-      { id: 1, name: 'Café Expresso', category: 'Bebida Quente', stock: 40, price: 1.2, userOwned: 0, basePrice: 1.2 },
-      { id: 2, name: 'Sumo de Laranja', category: 'Bebida Fria', stock: 25, price: 2.3, userOwned: 0, basePrice: 2.3 },
-      { id: 3, name: 'Croissant', category: 'Pastelaria', stock: 18, price: 1.8, userOwned: 0, basePrice: 1.8 },
-      { id: 4, name: 'Tosta Mista', category: 'Snack', stock: 15, price: 3.9, userOwned: 0, basePrice: 3.9 },
-      { id: 5, name: 'Água 50cl', category: 'Bebida', stock: 32, price: 1.0, userOwned: 0, basePrice: 1.0 },
-      { id: 6, name: 'Capuccino', category: 'Bebida Quente', stock: 20, price: 2.1, userOwned: 0, basePrice: 2.1 }
+      { id: 1, name: 'Café Expresso', category: 'Bebida Quente', stock: 40, price: 1.2, minPrice: 0.8, maxPrice: 2.2, userOwned: 0 },
+      { id: 2, name: 'Sumo de Laranja', category: 'Bebida Fria', stock: 25, price: 2.3, minPrice: 1.5, maxPrice: 4.2, userOwned: 0 },
+      { id: 3, name: 'Croissant', category: 'Pastelaria', stock: 18, price: 1.8, minPrice: 1.2, maxPrice: 3.1, userOwned: 0 },
+      { id: 4, name: 'Tosta Mista', category: 'Snack', stock: 15, price: 3.9, minPrice: 2.8, maxPrice: 6.4, userOwned: 0 },
+      { id: 5, name: 'Água 50cl', category: 'Bebida', stock: 32, price: 1.0, minPrice: 0.7, maxPrice: 1.8, userOwned: 0 },
+      { id: 6, name: 'Capuccino', category: 'Bebida Quente', stock: 20, price: 2.1, minPrice: 1.4, maxPrice: 3.8, userOwned: 0 }
     ];
 
     let state = {};
     let timerInterval = null;
+    let selectedProductId = null;
 
     const balanceValue = document.getElementById('balanceValue');
     const timerValue = document.getElementById('timerValue');
@@ -415,8 +397,18 @@
     const emptyActivity = document.getElementById('emptyActivity');
     const advanceCycleBtn = document.getElementById('advanceCycleBtn');
     const resetBtn = document.getElementById('resetBtn');
+    const chartModal = document.getElementById('chartModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalProductName = document.getElementById('modalProductName');
+    const modalProductInfo = document.getElementById('modalProductInfo');
+    const chartLegend = document.getElementById('chartLegend');
+    const chartCanvas = document.getElementById('priceChart');
+    const chartCtx = chartCanvas.getContext('2d');
+
+    function nowISO() { return new Date().toISOString(); }
 
     function resetState() {
+      const now = nowISO();
       state = {
         balance: INITIAL_BALANCE,
         timeLeft: CYCLE_SECONDS,
@@ -426,10 +418,13 @@
           ...product,
           cycleBuys: 0,
           cycleSells: 0,
-          lastChangePercent: 0
+          lastChangePercent: 0,
+          priceHistory: [{ time: now, price: product.price }]
         }))
       };
 
+      selectedProductId = null;
+      chartModal.classList.remove('open');
       render();
       restartTimer();
       logActivity('Simulação reiniciada.');
@@ -437,10 +432,11 @@
     }
 
     function formatCurrency(value) {
-      return new Intl.NumberFormat('pt-PT', {
-        style: 'currency',
-        currency: 'EUR'
-      }).format(value);
+      return new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(value);
+    }
+
+    function formatTimeLabel(isoString) {
+      return new Date(isoString).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
     }
 
     function getVariationClass(value) {
@@ -455,26 +451,32 @@
     }
 
     function logActivity(message) {
-      const timestamp = new Date().toLocaleTimeString('pt-PT', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
-
+      const timestamp = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       state.activity.unshift(`[${timestamp}] ${message}`);
       state.activity = state.activity.slice(0, 18);
+    }
+
+    function pruneHistory(product) {
+      const cutoff = Date.now() - HISTORY_WINDOW_MS;
+      product.priceHistory = product.priceHistory.filter(point => new Date(point.time).getTime() >= cutoff);
+      if (product.priceHistory.length === 0) {
+        product.priceHistory.push({ time: nowISO(), price: product.price });
+      }
+    }
+
+    function pushPricePoint(product) {
+      product.priceHistory.push({ time: nowISO(), price: product.price });
+      pruneHistory(product);
     }
 
     function buyProduct(productId) {
       const product = state.products.find(p => p.id === productId);
       if (!product) return;
-
       if (product.stock <= 0) {
         logActivity(`Não foi possível comprar ${product.name}: stock esgotado.`);
         render();
         return;
       }
-
       if (state.balance < product.price) {
         logActivity(`Saldo insuficiente para comprar ${product.name}.`);
         render();
@@ -485,7 +487,6 @@
       product.stock -= 1;
       product.userOwned += 1;
       product.cycleBuys += 1;
-
       logActivity(`Compra de 1 unidade de ${product.name} por ${formatCurrency(product.price)}.`);
       render();
     }
@@ -493,7 +494,6 @@
     function sellProduct(productId) {
       const product = state.products.find(p => p.id === productId);
       if (!product) return;
-
       if (product.userOwned <= 0) {
         logActivity(`Não foi possível vender ${product.name}: o utilizador não possui unidades.`);
         render();
@@ -504,7 +504,6 @@
       product.stock += 1;
       product.userOwned -= 1;
       product.cycleSells += 1;
-
       logActivity(`Venda de 1 unidade de ${product.name} por ${formatCurrency(product.price)}.`);
       render();
     }
@@ -513,37 +512,36 @@
       state.products.forEach(product => {
         const netDemand = product.cycleBuys - product.cycleSells;
         const stockFactor = Math.max(1, product.stock + product.userOwned);
-
         let changePercent = netDemand / stockFactor;
         changePercent = Math.max(-MAX_PRICE_CHANGE, Math.min(MAX_PRICE_CHANGE, changePercent));
 
         const oldPrice = product.price;
-        const newPrice = Math.max(MIN_PRICE, +(oldPrice * (1 + changePercent)).toFixed(2));
+        let newPrice = +(oldPrice * (1 + changePercent)).toFixed(2);
+        newPrice = Math.max(product.minPrice, Math.min(product.maxPrice, newPrice));
 
         product.price = newPrice;
-        product.lastChangePercent = changePercent;
-
+        product.lastChangePercent = oldPrice === 0 ? 0 : (newPrice - oldPrice) / oldPrice;
         product.cycleBuys = 0;
         product.cycleSells = 0;
+        pushPricePoint(product);
       });
 
       logActivity(`Fim do ciclo ${state.cycleNumber}: preços recalculados pela procura.`);
       state.cycleNumber += 1;
       state.timeLeft = CYCLE_SECONDS;
       render();
+
+      if (selectedProductId !== null) {
+        openProductChart(selectedProductId);
+      }
     }
 
     function restartTimer() {
       if (timerInterval) clearInterval(timerInterval);
-
       timerInterval = setInterval(() => {
         state.timeLeft -= 1;
-
-        if (state.timeLeft <= 0) {
-          updatePrices();
-        } else {
-          renderTimer();
-        }
+        if (state.timeLeft <= 0) updatePrices();
+        else renderTimer();
       }, 1000);
     }
 
@@ -556,7 +554,6 @@
     function renderActivity() {
       activityList.innerHTML = '';
       emptyActivity.style.display = state.activity.length ? 'none' : 'block';
-
       state.activity.forEach(item => {
         const li = document.createElement('li');
         li.textContent = item;
@@ -564,12 +561,118 @@
       });
     }
 
+    function drawChart(product) {
+      const points = product.priceHistory;
+      const width = chartCanvas.width;
+      const height = chartCanvas.height;
+      const padding = { top: 24, right: 24, bottom: 42, left: 56 };
+      const graphWidth = width - padding.left - padding.right;
+      const graphHeight = height - padding.top - padding.bottom;
+
+      chartCtx.clearRect(0, 0, width, height);
+      chartCtx.fillStyle = '#0f172a';
+      chartCtx.fillRect(0, 0, width, height);
+
+      const minData = Math.min(product.minPrice, ...points.map(p => p.price));
+      const maxData = Math.max(product.maxPrice, ...points.map(p => p.price));
+      const range = Math.max(0.1, maxData - minData);
+
+      function yFromPrice(price) {
+        const normalized = (price - minData) / range;
+        return padding.top + graphHeight - normalized * graphHeight;
+      }
+
+      function xFromIndex(index) {
+        if (points.length === 1) return padding.left + graphWidth / 2;
+        return padding.left + (index / (points.length - 1)) * graphWidth;
+      }
+
+      chartCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+      chartCtx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padding.top + (graphHeight / 4) * i;
+        chartCtx.beginPath();
+        chartCtx.moveTo(padding.left, y);
+        chartCtx.lineTo(padding.left + graphWidth, y);
+        chartCtx.stroke();
+      }
+
+      chartCtx.fillStyle = '#94a3b8';
+      chartCtx.font = '12px Inter, sans-serif';
+      chartCtx.textAlign = 'right';
+      for (let i = 0; i <= 4; i++) {
+        const price = maxData - (range / 4) * i;
+        const y = padding.top + (graphHeight / 4) * i + 4;
+        chartCtx.fillText(formatCurrency(price), padding.left - 8, y);
+      }
+
+      chartCtx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+      chartCtx.setLineDash([6, 6]);
+      chartCtx.beginPath();
+      chartCtx.moveTo(padding.left, yFromPrice(product.maxPrice));
+      chartCtx.lineTo(padding.left + graphWidth, yFromPrice(product.maxPrice));
+      chartCtx.stroke();
+
+      chartCtx.strokeStyle = 'rgba(239, 68, 68, 0.5)';
+      chartCtx.beginPath();
+      chartCtx.moveTo(padding.left, yFromPrice(product.minPrice));
+      chartCtx.lineTo(padding.left + graphWidth, yFromPrice(product.minPrice));
+      chartCtx.stroke();
+      chartCtx.setLineDash([]);
+
+      if (points.length > 0) {
+        chartCtx.strokeStyle = '#38bdf8';
+        chartCtx.lineWidth = 3;
+        chartCtx.beginPath();
+        points.forEach((point, index) => {
+          const x = xFromIndex(index);
+          const y = yFromPrice(point.price);
+          if (index === 0) chartCtx.moveTo(x, y);
+          else chartCtx.lineTo(x, y);
+        });
+        chartCtx.stroke();
+
+        chartCtx.fillStyle = '#e2e8f0';
+        points.forEach((point, index) => {
+          const x = xFromIndex(index);
+          const y = yFromPrice(point.price);
+          chartCtx.beginPath();
+          chartCtx.arc(x, y, 4, 0, Math.PI * 2);
+          chartCtx.fill();
+        });
+
+        chartCtx.fillStyle = '#94a3b8';
+        chartCtx.textAlign = 'center';
+        const labelIndexes = [...new Set([0, Math.floor((points.length - 1) / 2), points.length - 1])];
+        labelIndexes.forEach(index => {
+          const point = points[index];
+          chartCtx.fillText(formatTimeLabel(point.time), xFromIndex(index), height - 14);
+        });
+      }
+    }
+
+    function openProductChart(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+      selectedProductId = productId;
+      pruneHistory(product);
+      modalProductName.textContent = product.name;
+      modalProductInfo.textContent = `Última hora · Intervalo permitido: ${formatCurrency(product.minPrice)} a ${formatCurrency(product.maxPrice)}`;
+      chartLegend.innerHTML = `
+        <span><span class="legend-strong">Preço atual:</span> ${formatCurrency(product.price)}</span>
+        <span><span class="legend-strong">Mínimo:</span> ${formatCurrency(product.minPrice)}</span>
+        <span><span class="legend-strong">Máximo:</span> ${formatCurrency(product.maxPrice)}</span>
+        <span><span class="legend-strong">Pontos registados:</span> ${product.priceHistory.length}</span>
+      `;
+      drawChart(product);
+      chartModal.classList.add('open');
+    }
+
     function renderTable() {
       productTableBody.innerHTML = '';
-
       state.products.forEach(product => {
         const tr = document.createElement('tr');
-
+        tr.className = 'product-row';
         tr.innerHTML = `
           <td data-label="Produto">
             <div class="product-name">${product.name}</div>
@@ -578,7 +681,10 @@
           <td data-label="Categoria">${product.category}</td>
           <td data-label="Stock do bar"><span class="stock-badge">${product.stock} unidades</span></td>
           <td data-label="Em posse do utilizador">${product.userOwned}</td>
-          <td data-label="Preço atual">${formatCurrency(product.price)}</td>
+          <td data-label="Preço atual">
+            <div>${formatCurrency(product.price)}</div>
+            <div class="price-range">Min ${formatCurrency(product.minPrice)} · Max ${formatCurrency(product.maxPrice)}</div>
+          </td>
           <td data-label="Variação"><span class="${getVariationClass(product.lastChangePercent)}">${formatVariation(product.lastChangePercent)}</span></td>
           <td data-label="Ações">
             <div class="action-group">
@@ -587,7 +693,7 @@
             </div>
           </td>
         `;
-
+        tr.addEventListener('click', () => openProductChart(product.id));
         productTableBody.appendChild(tr);
       });
 
@@ -596,15 +702,11 @@
         const id = Number(button.dataset.id);
         const product = state.products.find(p => p.id === id);
 
-        if (action === 'buy' && (!product || product.stock <= 0 || state.balance < product.price)) {
-          button.disabled = true;
-        }
+        if (action === 'buy' && (!product || product.stock <= 0 || state.balance < product.price)) button.disabled = true;
+        if (action === 'sell' && (!product || product.userOwned <= 0)) button.disabled = true;
 
-        if (action === 'sell' && (!product || product.userOwned <= 0)) {
-          button.disabled = true;
-        }
-
-        button.addEventListener('click', () => {
+        button.addEventListener('click', event => {
+          event.stopPropagation();
           if (action === 'buy') buyProduct(id);
           if (action === 'sell') sellProduct(id);
         });
@@ -620,6 +722,10 @@
 
     advanceCycleBtn.addEventListener('click', updatePrices);
     resetBtn.addEventListener('click', resetState);
+    closeModalBtn.addEventListener('click', () => chartModal.classList.remove('open'));
+    chartModal.addEventListener('click', event => {
+      if (event.target === chartModal) chartModal.classList.remove('open');
+    });
 
     resetState();
   </script>

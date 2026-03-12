@@ -375,6 +375,7 @@
     const CYCLE_SECONDS = 30;
     const MAX_PRICE_CHANGE = 0.35;
     const HISTORY_WINDOW_MS = 60 * 60 * 1000;
+    const STORAGE_KEY = 'projeto-stock-bar-cafe-state-v1';
 
     const initialProducts = [
       { id: 1, name: 'Café Expresso', category: 'Bebida Quente', stock: 40, price: 1.2, minPrice: 0.8, maxPrice: 2.2, userOwned: 0 },
@@ -407,13 +408,22 @@
 
     function nowISO() { return new Date().toISOString(); }
 
-    function resetState() {
+    function safeSaveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        console.warn('Não foi possível guardar no localStorage:', error);
+      }
+    }
+
+    function createFreshState() {
       const now = nowISO();
-      state = {
+      return {
         balance: INITIAL_BALANCE,
         timeLeft: CYCLE_SECONDS,
         cycleNumber: 1,
         activity: [],
+        lastSavedAt: now,
         products: initialProducts.map(product => ({
           ...product,
           cycleBuys: 0,
@@ -422,12 +432,82 @@
           priceHistory: [{ time: now, price: product.price }]
         }))
       };
+    }
 
+    function normalizeProduct(savedProduct, baseProduct) {
+      const fallbackNow = nowISO();
+      return {
+        ...baseProduct,
+        ...savedProduct,
+        cycleBuys: Number(savedProduct?.cycleBuys ?? 0),
+        cycleSells: Number(savedProduct?.cycleSells ?? 0),
+        lastChangePercent: Number(savedProduct?.lastChangePercent ?? 0),
+        priceHistory: Array.isArray(savedProduct?.priceHistory) && savedProduct.priceHistory.length
+          ? savedProduct.priceHistory.map(point => ({
+              time: point.time || fallbackNow,
+              price: Number(point.price ?? baseProduct.price)
+            }))
+          : [{ time: fallbackNow, price: Number(savedProduct?.price ?? baseProduct.price) }]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          state = createFreshState();
+          return false;
+        }
+
+        const parsed = JSON.parse(raw);
+        const freshState = createFreshState();
+        const savedProductsById = new Map((parsed.products || []).map(product => [product.id, product]));
+
+        state = {
+          balance: Number(parsed.balance ?? freshState.balance),
+          timeLeft: Number(parsed.timeLeft ?? freshState.timeLeft),
+          cycleNumber: Number(parsed.cycleNumber ?? freshState.cycleNumber),
+          activity: Array.isArray(parsed.activity) ? parsed.activity.slice(0, 18) : [],
+          lastSavedAt: parsed.lastSavedAt || nowISO(),
+          products: initialProducts.map(baseProduct => normalizeProduct(savedProductsById.get(baseProduct.id), baseProduct))
+        };
+
+        state.timeLeft = Math.max(1, Math.min(CYCLE_SECONDS, state.timeLeft));
+        state.products.forEach(pruneHistory);
+        applyOfflineProgress();
+        return true;
+      } catch (error) {
+        console.warn('Não foi possível ler o estado guardado. A iniciar nova sessão.', error);
+        state = createFreshState();
+        return false;
+      }
+    }
+
+    function applyOfflineProgress() {
+      const lastSavedMs = new Date(state.lastSavedAt || nowISO()).getTime();
+      const nowMs = Date.now();
+      const elapsedSeconds = Math.max(0, Math.floor((nowMs - lastSavedMs) / 1000));
+      if (elapsedSeconds <= 0) return;
+
+      let remaining = elapsedSeconds;
+      while (remaining >= state.timeLeft) {
+        remaining -= state.timeLeft;
+        updatePrices(true);
+      }
+
+      state.timeLeft = Math.max(1, state.timeLeft - remaining);
+      state.lastSavedAt = nowISO();
+      safeSaveState();
+    }
+
+    function resetState() {
+      state = createFreshState();
       selectedProductId = null;
       chartModal.classList.remove('open');
       render();
       restartTimer();
       logActivity('Simulação reiniciada.');
+      safeSaveState();
       render();
     }
 
@@ -454,6 +534,8 @@
       const timestamp = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       state.activity.unshift(`[${timestamp}] ${message}`);
       state.activity = state.activity.slice(0, 18);
+      state.lastSavedAt = nowISO();
+      safeSaveState();
     }
 
     function pruneHistory(product) {
@@ -487,6 +569,8 @@
       product.stock -= 1;
       product.userOwned += 1;
       product.cycleBuys += 1;
+      state.lastSavedAt = nowISO();
+      safeSaveState();
       logActivity(`Compra de 1 unidade de ${product.name} por ${formatCurrency(product.price)}.`);
       render();
     }
@@ -504,11 +588,13 @@
       product.stock += 1;
       product.userOwned -= 1;
       product.cycleSells += 1;
+      state.lastSavedAt = nowISO();
+      safeSaveState();
       logActivity(`Venda de 1 unidade de ${product.name} por ${formatCurrency(product.price)}.`);
       render();
     }
 
-    function updatePrices() {
+    function updatePrices(isSilent = false) {
       state.products.forEach(product => {
         const netDemand = product.cycleBuys - product.cycleSells;
         const stockFactor = Math.max(1, product.stock + product.userOwned);
@@ -526,9 +612,14 @@
         pushPricePoint(product);
       });
 
-      logActivity(`Fim do ciclo ${state.cycleNumber}: preços recalculados pela procura.`);
+      if (!isSilent) {
+        logActivity(`Fim do ciclo ${state.cycleNumber}: preços recalculados pela procura.`);
+      }
+
       state.cycleNumber += 1;
       state.timeLeft = CYCLE_SECONDS;
+      state.lastSavedAt = nowISO();
+      safeSaveState();
       render();
 
       if (selectedProductId !== null) {
@@ -540,6 +631,8 @@
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         state.timeLeft -= 1;
+        state.lastSavedAt = nowISO();
+        safeSaveState();
         if (state.timeLeft <= 0) updatePrices();
         else renderTimer();
       }, 1000);
@@ -727,7 +820,13 @@
       if (event.target === chartModal) chartModal.classList.remove('open');
     });
 
-    resetState();
+    loadState();
+    render();
+    restartTimer();
+    if (state.activity.length === 0) {
+      logActivity('Sessão iniciada. Os dados desta pessoa serão guardados neste navegador.');
+      render();
+    }
   </script>
 </body>
 </html>

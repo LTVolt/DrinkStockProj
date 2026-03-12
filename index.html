@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Stocks - Bar/Café</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(15, 23, 42, 0.75);
+      --panel-strong: rgba(30, 41, 59, 0.92);
+      --line: rgba(148, 163, 184, 0.22);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --gold: #f59e0b;
+      --blue: #38bdf8;
+      --shadow: 0 20px 45px rgba(0,0,0,0.28);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 24%),
+        linear-gradient(135deg, #020617, #0f172a 45%, #111827);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-main {
+      padding: 28px;
+    }
+
+    .hero-main h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.05;
+    }
+
+    .hero-main p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 65ch;
+      line-height: 1.5;
+    }
+
+    .hero-side {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      align-content: center;
+    }
+
+    .metric {
+      background: var(--panel-strong);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--gold));
+      transform-origin: left center;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-reset {
+      background: #334155;
+      color: white;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: white;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
+    }
+
+    .table-card {
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    th, td {
+      padding: 16px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tbody tr:hover {
+      background: rgba(255,255,255,0.03);
+    }
+
+    .product-name {
+      font-weight: 700;
+    }
+
+    .product-type {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.09);
+    }
+
+    .price-up {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .price-down {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .price-neutral {
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-buy {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-sell {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .info-card {
+      padding: 20px;
+    }
+
+    .info-card h2 {
+      margin-top: 0;
+      font-size: 1.05rem;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .activity-list {
+      max-height: 240px;
+      overflow: auto;
+      padding-left: 18px;
+      margin-bottom: 0;
+    }
+
+    .empty-note {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .stock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding: 14px;
+      }
+
+      th:nth-child(2), td:nth-child(2) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      td {
+        border-bottom: none;
+        padding: 8px 0;
+      }
+
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="card hero-main">
+        <h1>Gestão de Stocks com Preços Dinâmicos</h1>
+        <p>
+          Protótipo de um sistema para um bar ou café, onde os produtos funcionam quase como ações de mercado:
+          compras e vendas afetam a procura, e a procura afeta o preço no fim de cada ciclo.
+        </p>
+      </div>
+
+      <div class="card hero-side">
+        <div class="metric">
+          <div class="metric-label">Balanço do utilizador</div>
+          <div class="metric-value" id="balanceValue">€ 0,00</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">Tempo até atualização de preços</div>
+          <div class="metric-value" id="timerValue">30s</div>
+          <div class="timer-bar-wrap">
+            <div class="timer-bar" id="timerBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button class="btn-next" id="advanceCycleBtn">Atualizar preços agora</button>
+      <button class="btn-reset" id="resetBtn">Reiniciar simulação</button>
+    </div>
+
+    <section class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Stock do bar</th>
+            <th>Em posse do utilizador</th>
+            <th>Preço atual</th>
+            <th>Variação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="footer-grid">
+      <div class="card info-card">
+        <h2>Como funciona</h2>
+        <ul>
+          <li>O botão <strong>Comprar</strong> faz o utilizador adquirir 1 unidade ao bar, reduzindo o stock disponível.</li>
+          <li>O botão <strong>Vender</strong> devolve 1 unidade ao bar, aumentando o stock disponível.</li>
+          <li>No fim de cada ciclo, o preço sobe se houve muita procura líquida e desce se houve pouca ou nenhuma.</li>
+          <li>Existe um limite mínimo de preço para evitar valores negativos ou irrealistas.</li>
+        </ul>
+      </div>
+
+      <div class="card info-card">
+        <h2>Atividade recente</h2>
+        <ul class="activity-list" id="activityList"></ul>
+        <p class="empty-note" id="emptyActivity">Ainda não existem movimentos nesta sessão.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const INITIAL_BALANCE = 250;
+    const CYCLE_SECONDS = 30;
+    const MIN_PRICE = 0.5;
+    const MAX_PRICE_CHANGE = 0.35; // 35% por ciclo
+
+    const initialProducts = [
+      { id: 1, name: 'Café Expresso', category: 'Bebida Quente', stock: 40, price: 1.2, userOwned: 0, basePrice: 1.2 },
+      { id: 2, name: 'Sumo de Laranja', category: 'Bebida Fria', stock: 25, price: 2.3, userOwned: 0, basePrice: 2.3 },
+      { id: 3, name: 'Croissant', category: 'Pastelaria', stock: 18, price: 1.8, userOwned: 0, basePrice: 1.8 },
+      { id: 4, name: 'Tosta Mista', category: 'Snack', stock: 15, price: 3.9, userOwned: 0, basePrice: 3.9 },
+      { id: 5, name: 'Água 50cl', category: 'Bebida', stock: 32, price: 1.0, userOwned: 0, basePrice: 1.0 },
+      { id: 6, name: 'Capuccino', category: 'Bebida Quente', stock: 20, price: 2.1, userOwned: 0, basePrice: 2.1 }
+    ];
+
+    let state = {};
+    let timerInterval = null;
+
+    const balanceValue = document.getElementById('balanceValue');
+    const timerValue = document.getElementById('timerValue');
+    const timerBar = document.getElementById('timerBar');
+    const productTableBody = document.getElementById('productTableBody');
+    const activityList = document.getElementById('activityList');
+    const emptyActivity = document.getElementById('emptyActivity');
+    const advanceCycleBtn = document.getElementById('advanceCycleBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function resetState() {
+      state = {
+        balance: INITIAL_BALANCE,
+        timeLeft: CYCLE_SECONDS,
+        cycleNumber: 1,
+        activity: [],
+        products: initialProducts.map(product => ({
+          ...product,
+          cycleBuys: 0,
+          cycleSells: 0,
+          lastChangePercent: 0
+        }))
+      };
+
+      render();
+      restartTimer();
+      logActivity('Simulação reiniciada.');
+      render();
+    }
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('pt-PT', {
+        style: 'currency',
+        currency: 'EUR'
+      }).format(value);
+    }
+
+    function getVariationClass(value) {
+      if (value > 0.001) return 'price-up';
+      if (value < -0.001) return 'price-down';
+      return 'price-neutral';
+    }
+
+    function formatVariation(value) {
+      const sign = value > 0 ? '+' : '';
+      return `${sign}${(value * 100).toFixed(1)}%`;
+    }
+
+    function logActivity(message) {
+      const timestamp = new Date().toLocaleTimeString('pt-PT', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+
+      state.activity.unshift(`[${timestamp}] ${message}`);
+      state.activity = state.activity.slice(0, 18);
+    }
+
+    function buyProduct(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      if (product.stock <= 0) {
+        logActivity(`Não foi possível comprar ${product.name}: stock esgotado.`);
+        render();
+        return;
+      }
+
+      if (state.balance < product.price) {
+        logActivity(`Saldo insuficiente para comprar ${product.name}.`);
+        render();
+        return;
+      }
+
+      state.balance -= product.price;
+      product.stock -= 1;
+      product.userOwned += 1;
+      product.cycleBuys += 1;
+
+      logActivity(`Compra de 1 unidade de ${product.name} por ${formatCurrency(product.price)}.`);
+      render();
+    }
+
+    function sellProduct(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) return;
+
+      if (product.userOwned <= 0) {
+        logActivity(`Não foi possível vender ${product.name}: o utilizador não possui unidades.`);
+        render();
+        return;
+      }
+
+      state.balance += product.price;
+      product.stock += 1;
+      product.userOwned -= 1;
+      product.cycleSells += 1;
+
+      logActivity(`Venda de 1 unidade de ${product.name} por ${formatCurrency(product.price)}.`);
+      render();
+    }
+
+    function updatePrices() {
+      state.products.forEach(product => {
+        const netDemand = product.cycleBuys - product.cycleSells;
+        const stockFactor = Math.max(1, product.stock + product.userOwned);
+
+        let changePercent = netDemand / stockFactor;
+        changePercent = Math.max(-MAX_PRICE_CHANGE, Math.min(MAX_PRICE_CHANGE, changePercent));
+
+        const oldPrice = product.price;
+        const newPrice = Math.max(MIN_PRICE, +(oldPrice * (1 + changePercent)).toFixed(2));
+
+        product.price = newPrice;
+        product.lastChangePercent = changePercent;
+
+        product.cycleBuys = 0;
+        product.cycleSells = 0;
+      });
+
+      logActivity(`Fim do ciclo ${state.cycleNumber}: preços recalculados pela procura.`);
+      state.cycleNumber += 1;
+      state.timeLeft = CYCLE_SECONDS;
+      render();
+    }
+
+    function restartTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+
+      timerInterval = setInterval(() => {
+        state.timeLeft -= 1;
+
+        if (state.timeLeft <= 0) {
+          updatePrices();
+        } else {
+          renderTimer();
+        }
+      }, 1000);
+    }
+
+    function renderTimer() {
+      timerValue.textContent = `${state.timeLeft}s`;
+      const progress = state.timeLeft / CYCLE_SECONDS;
+      timerBar.style.transform = `scaleX(${progress})`;
+    }
+
+    function renderActivity() {
+      activityList.innerHTML = '';
+      emptyActivity.style.display = state.activity.length ? 'none' : 'block';
+
+      state.activity.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        activityList.appendChild(li);
+      });
+    }
+
+    function renderTable() {
+      productTableBody.innerHTML = '';
+
+      state.products.forEach(product => {
+        const tr = document.createElement('tr');
+
+        tr.innerHTML = `
+          <td data-label="Produto">
+            <div class="product-name">${product.name}</div>
+            <div class="product-type">${product.category}</div>
+          </td>
+          <td data-label="Categoria">${product.category}</td>
+          <td data-label="Stock do bar"><span class="stock-badge">${product.stock} unidades</span></td>
+          <td data-label="Em posse do utilizador">${product.userOwned}</td>
+          <td data-label="Preço atual">${formatCurrency(product.price)}</td>
+          <td data-label="Variação"><span class="${getVariationClass(product.lastChangePercent)}">${formatVariation(product.lastChangePercent)}</span></td>
+          <td data-label="Ações">
+            <div class="action-group">
+              <button class="btn-buy" data-action="buy" data-id="${product.id}">Comprar</button>
+              <button class="btn-sell" data-action="sell" data-id="${product.id}">Vender</button>
+            </div>
+          </td>
+        `;
+
+        productTableBody.appendChild(tr);
+      });
+
+      productTableBody.querySelectorAll('button').forEach(button => {
+        const action = button.dataset.action;
+        const id = Number(button.dataset.id);
+        const product = state.products.find(p => p.id === id);
+
+        if (action === 'buy' && (!product || product.stock <= 0 || state.balance < product.price)) {
+          button.disabled = true;
+        }
+
+        if (action === 'sell' && (!product || product.userOwned <= 0)) {
+          button.disabled = true;
+        }
+
+        button.addEventListener('click', () => {
+          if (action === 'buy') buyProduct(id);
+          if (action === 'sell') sellProduct(id);
+        });
+      });
+    }
+
+    function render() {
+      balanceValue.textContent = formatCurrency(state.balance);
+      renderTimer();
+      renderTable();
+      renderActivity();
+    }
+
+    advanceCycleBtn.addEventListener('click', updatePrices);
+    resetBtn.addEventListener('click', resetState);
+
+    resetState();
+  </script>
+</body>
+</html>
